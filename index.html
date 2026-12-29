@@ -691,6 +691,71 @@
     }
     .audio-row audio { height: 32px; flex: 1; min-width: 180px; }
 
+    /* Slate (Sketch-to-Write) */
+    .slate-wrap {
+      position: relative;
+      background: #ffffff;
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    canvas#slateCanvas {
+      display: block;
+      width: 100%;
+      height: 190px;
+      cursor: crosshair;
+      background: #ffffff;
+    }
+    .slate-guide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      color: #cbd5e1;
+      font-size: 16px;
+      font-weight: 600;
+      user-select: none;
+      transition: opacity 0.15s;
+    }
+    .slate-progress-track {
+      height: 4px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .slate-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.08s linear;
+    }
+    .slate-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .slate-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .slate-btn-accent {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 7px;
+    }
+    .slate-btn-accent:hover { filter: brightness(0.96); }
+
     /* Editor footer stats */
     .editor-footer {
       display: flex;
@@ -889,11 +954,155 @@
       outline: none;
     }
 
+    /* Pomodoro Widget */
+    .pomo-card {
+      margin: 8px 10px 4px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pomo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .pomo-time {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .pomo-modes {
+      display: flex;
+      gap: 4px;
+    }
+    .pomo-mode-btn {
+      flex: 1;
+      padding: 3px 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .pomo-mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .pomo-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .pomo-actions button { flex: 1; padding: 5px 8px; font-size: 11.5px; }
+
+    /* Dictation live bar */
+    .dictate-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .dictate-bar.active { display: flex; }
+    .dictate-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+      display: inline-block;
+      animation: pulseDot 1s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* Floating Quick Scratchpad */
+    .fab-scratch {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: var(--shadow-lg);
+      z-index: 50;
+      font-size: 18px;
+    }
+    .fab-scratch:hover { filter: brightness(0.95); transform: translateY(-1px); }
+    .scratch-panel {
+      position: fixed;
+      bottom: 74px;
+      right: 18px;
+      width: 310px;
+      max-width: calc(100vw - 36px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 55;
+    }
+    .scratch-panel.open { display: flex; }
+    .scratch-header {
+      padding: 10px 12px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .scratch-textarea {
+      width: 100%;
+      min-height: 150px;
+      max-height: 280px;
+      padding: 10px 12px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .scratch-footer {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
     /* Toast */
     .toast-wrap {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 74px;
+      right: 18px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1032,6 +1241,23 @@
         <div class="tag-cloud" id="tagCloud"></div>
       </div>
 
+      <div class="pomo-card" id="pomoCard">
+        <div class="pomo-top">
+          <span>⏱ Focus Timer</span>
+          <span id="pomoStateLabel">Ready</span>
+        </div>
+        <div class="pomo-time" id="pomoDisplay">25:00</div>
+        <div class="pomo-modes">
+          <button class="pomo-mode-btn active" data-pomo="25" data-label="Focus">25m</button>
+          <button class="pomo-mode-btn" data-pomo="5" data-label="Short Break">5m</button>
+          <button class="pomo-mode-btn" data-pomo="15" data-label="Long Break">15m</button>
+        </div>
+        <div class="pomo-actions">
+          <button class="btn-primary" id="pomoStartBtn">Start</button>
+          <button class="btn-outline" id="pomoResetBtn">Reset</button>
+        </div>
+      </div>
+
       <div class="sidebar-footer">
         <button class="nav-btn" id="exportBackupBtn">
           <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1100,7 +1326,9 @@
         <button class="fmt-btn" data-cmd="formatBlock" data-val="PRE" title="Code Block">&lt;/&gt;</button>
         <button class="fmt-btn" id="insertTableBtn" title="Insert Table">Table</button>
         <div class="fmt-sep"></div>
+        <button class="fmt-btn" id="toggleSlateBtn" title="Sketch-to-Write Slate (Word-by-Word OCR)">✍️ Slate</button>
         <button class="fmt-btn" id="toggleCanvasBtn" title="Toggle Freehand Sketch Canvas">✏ Sketch</button>
+        <button class="fmt-btn" id="dictateBtn" title="Live Voice-to-Text Dictation (Hindi / English)">🎙 Dictate</button>
         <button class="fmt-btn" id="recordVoiceBtn" title="Record Voice Note">🎤 Voice</button>
         <button class="fmt-btn" id="attachImgBtn" title="Attach Image">🖼 Image</button>
         <button class="fmt-btn" id="attachPdfBtn" title="Attach PDF">📄 PDF</button>
@@ -1132,7 +1360,65 @@
             <input type="text" class="tag-input" id="addTagInput" placeholder="+ Add tag & press Enter" />
           </div>
 
+          <div class="dictate-bar" id="dictateBar">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+              <span class="dictate-dot"></span>
+              <span id="dictateInterim" style="color:var(--text);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Listening… speak now</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <select class="meta-select" id="dictateLangSelect" title="Dictation Language">
+                <option value="hi-IN">Hindi (हिंदी)</option>
+                <option value="en-IN">English (India)</option>
+                <option value="en-US">English (US)</option>
+              </select>
+              <button class="btn-danger" id="stopDictateBtn">Stop</button>
+            </div>
+          </div>
+
           <div class="note-body" id="noteBody" contenteditable="true" spellcheck="true"></div>
+
+          <!-- Slate (Sketch-to-Write) Block -->
+          <div class="block-card" id="slateBlock" style="display:none;border-color:var(--accent);">
+            <div class="block-header">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="block-title">✍️ Slate (Sketch-to-Write)</span>
+                <span class="slate-status" id="slateStatus">Ready • Free OCR</span>
+              </div>
+              <div class="slate-controls">
+                <select class="meta-select" id="slateLangSelect" title="Handwriting Language">
+                  <option value="hin+eng">Hindi + English</option>
+                  <option value="hin">Hindi (हिंदी)</option>
+                  <option value="eng">English</option>
+                </select>
+                <label style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:4px;">
+                  <span>Auto</span>
+                  <input type="checkbox" id="slateAutoToggle" checked style="accent-color:var(--accent);" />
+                </label>
+                <select class="meta-select" id="slateDelaySelect" title="Pause time before auto-insert">
+                  <option value="1000">1.0s pause</option>
+                  <option value="1300" selected>1.3s pause</option>
+                  <option value="1800">1.8s pause</option>
+                  <option value="2500">2.5s pause</option>
+                </select>
+                <button class="btn-ghost" id="hideSlateBtn">Hide</button>
+              </div>
+            </div>
+            <div class="slate-wrap">
+              <div class="slate-guide" id="slateGuide">उंगली से बड़ा अक्षर या शब्द लिखें…</div>
+              <canvas id="slateCanvas"></canvas>
+            </div>
+            <div class="slate-progress-track"><div class="slate-progress-fill" id="slateProgressFill"></div></div>
+            <div class="block-header" style="gap:6px;">
+              <div class="slate-controls">
+                <button class="btn-primary" id="slateConvertNowBtn">Insert Now</button>
+                <button class="slate-btn-accent" id="slateSpaceBtn">␣ Space</button>
+                <button class="btn-outline" id="slateEnterBtn">↵ New Line</button>
+                <button class="btn-outline" id="slateBackspaceBtn">⌫ Undo</button>
+                <button class="btn-ghost" id="slateClearBtn">Clear</button>
+              </div>
+              <span id="slateLastRead" style="font-size:11px;color:var(--text-muted);"></span>
+            </div>
+          </div>
 
           <!-- Sketch Canvas Block -->
           <div class="block-card" id="canvasBlock" style="display:none;">
@@ -1301,6 +1587,20 @@
     </div>
   </div>
 
+  <!-- Floating Quick Scratchpad -->
+  <div class="scratch-panel" id="scratchPanel">
+    <div class="scratch-header">
+      <span>📝 Quick Scratchpad</span>
+      <button class="btn-ghost" id="closeScratchBtn" style="padding:2px 6px;">✕</button>
+    </div>
+    <textarea class="scratch-textarea" id="scratchTextarea" placeholder="Jaldi koi idea, phone number ya note likhein... (auto-saved locally)"></textarea>
+    <div class="scratch-footer">
+      <button class="btn-ghost" id="clearScratchBtn">Clear</button>
+      <button class="btn-primary" id="scratchToNoteBtn">→ Save as Note</button>
+    </div>
+  </div>
+  <button class="fab-scratch" id="fabScratchBtn" title="Quick Scratchpad / Floating Note">📝</button>
+
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
@@ -1361,7 +1661,8 @@
           { id: uid(), title: 'Explore Sketch Canvas inside a note', prio: 'med', due: '', done: false, createdAt: Date.now() },
           { id: uid(), title: 'Try the zero-API-key Gemini AI Bridge', prio: 'high', due: '', done: false, createdAt: Date.now() - 1000 },
           { id: uid(), title: 'Save a JSON backup copy locally', prio: 'low', due: '', done: true, createdAt: Date.now() - 2000 }
-        ]
+        ],
+        scratchpad: ''
       });
 
       let state = defaultState();
@@ -1950,6 +2251,301 @@
         renderNotesList();
       });
 
+      // Slate (Sketch-to-Write Word-by-Word OCR using free Tesseract.js lazy-loaded)
+      const slateCanvas = document.getElementById('slateCanvas');
+      const sCtx = slateCanvas.getContext('2d');
+      let slateDrawing = false;
+      let slateHasInk = false;
+      let slateConvertTimer = null;
+      let slateSpaceTimer = null;
+      let slateProgressRaf = null;
+      let slateWorker = null;
+      let slateWorkerLang = null;
+      let slateBusy = false;
+      let slateLastInserted = '';
+      let slateAwaitingSpace = false;
+
+      function setSlateStatus(text) {
+        const el = document.getElementById('slateStatus');
+        if (el) el.textContent = text;
+      }
+
+      function initSlateCanvas() {
+        const rect = slateCanvas.parentElement.getBoundingClientRect();
+        slateCanvas.width = Math.max(300, Math.floor(rect.width || 560));
+        slateCanvas.height = 190;
+        clearSlateVisual();
+      }
+
+      function clearSlateVisual() {
+        sCtx.fillStyle = '#ffffff';
+        sCtx.fillRect(0, 0, slateCanvas.width, slateCanvas.height);
+        slateHasInk = false;
+        document.getElementById('slateGuide').style.opacity = '1';
+        document.getElementById('slateProgressFill').style.width = '0%';
+      }
+
+      function cancelSlateTimers() {
+        clearTimeout(slateConvertTimer);
+        clearTimeout(slateSpaceTimer);
+        if (slateProgressRaf) cancelAnimationFrame(slateProgressRaf);
+        slateProgressRaf = null;
+        document.getElementById('slateProgressFill').style.width = '0%';
+      }
+
+      function getSlatePos(e) {
+        const r = slateCanvas.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return {
+          x: (pt.clientX - r.left) * (slateCanvas.width / r.width),
+          y: (pt.clientY - r.top) * (slateCanvas.height / r.height)
+        };
+      }
+
+      function startProgressBar(durationMs, color = 'var(--accent)') {
+        const fill = document.getElementById('slateProgressFill');
+        fill.style.background = color;
+        const start = performance.now();
+        function tick(now) {
+          const pct = Math.min(100, ((now - start) / durationMs) * 100);
+          fill.style.width = pct + '%';
+          if (pct < 100) slateProgressRaf = requestAnimationFrame(tick);
+        }
+        if (slateProgressRaf) cancelAnimationFrame(slateProgressRaf);
+        slateProgressRaf = requestAnimationFrame(tick);
+      }
+
+      function scheduleSlateAutoConvert() {
+        cancelSlateTimers();
+        if (!document.getElementById('slateAutoToggle').checked || !slateHasInk) return;
+        const delay = parseInt(document.getElementById('slateDelaySelect').value, 10) || 1300;
+        setSlateStatus(`Reading in ${(delay / 1000).toFixed(1)}s…`);
+        startProgressBar(delay, 'var(--accent)');
+        slateConvertTimer = setTimeout(() => {
+          recognizeAndInsertSlate();
+        }, delay);
+      }
+
+      function scheduleSlateAutoSpace() {
+        clearTimeout(slateSpaceTimer);
+        if (!document.getElementById('slateAutoToggle').checked || !slateAwaitingSpace) return;
+        setSlateStatus('Paused • Auto-space in 2.5s');
+        startProgressBar(2500, 'var(--success)');
+        slateSpaceTimer = setTimeout(() => {
+          if (slateAwaitingSpace && !slateHasInk && !slateDrawing) {
+            insertTextIntoNote(' ');
+            slateAwaitingSpace = false;
+            setSlateStatus('Space added • Write next word');
+          }
+        }, 2500);
+      }
+
+      function insertTextIntoNote(text) {
+        const n = getActiveNote();
+        if (!n) return;
+        const body = document.getElementById('noteBody');
+        // Append cleanly to active note HTML
+        const safe = text === '\n' ? '<br/>' : escapeHtml(text);
+        if (text === ' ') {
+          body.innerHTML = (body.innerHTML || '') + ' ';
+        } else if (text === '\n') {
+          body.innerHTML = (body.innerHTML || '') + '<br/>';
+        } else {
+          body.innerHTML = (body.innerHTML || '') + safe;
+        }
+        n.content = body.innerHTML;
+        n.updatedAt = Date.now();
+        renderWordStats(n);
+        scheduleSave();
+        renderNotesList();
+        slateLastInserted = text;
+        if (text !== ' ' && text !== '\n') {
+          document.getElementById('slateLastRead').textContent = `Last: "${text}"`;
+        }
+      }
+
+      function cropSlateInk() {
+        const w = slateCanvas.width, h = slateCanvas.height;
+        const img = sCtx.getImageData(0, 0, w, h).data;
+        let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const idx = (y * w + x) * 4;
+            if (img[idx] < 200 || img[idx + 1] < 200 || img[idx + 2] < 200) {
+              if (x < minX) minX = x;
+              if (y < minY) minY = y;
+              if (x > maxX) maxX = x;
+              if (y > maxY) maxY = y;
+              found = true;
+            }
+          }
+        }
+        if (!found) return null;
+        const pad = 28;
+        minX = Math.max(0, minX - pad);
+        minY = Math.max(0, minY - pad);
+        maxX = Math.min(w, maxX + pad);
+        maxY = Math.min(h, maxY + pad);
+        const cw = Math.max(40, maxX - minX);
+        const ch = Math.max(40, maxY - minY);
+        const out = document.createElement('canvas');
+        out.width = cw * 2;
+        out.height = ch * 2;
+        const oCtx = out.getContext('2d');
+        oCtx.fillStyle = '#ffffff';
+        oCtx.fillRect(0, 0, out.width, out.height);
+        oCtx.drawImage(slateCanvas, minX, minY, cw, ch, 0, 0, out.width, out.height);
+        return out;
+      }
+
+      function loadTesseractScript() {
+        return new Promise((resolve, reject) => {
+          if (window.Tesseract) return resolve();
+          const sc = document.createElement('script');
+          sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+          sc.onload = () => resolve();
+          sc.onerror = () => reject(new Error('OCR engine load failed (check internet once)'));
+          document.head.appendChild(sc);
+        });
+      }
+
+      async function getSlateWorker(lang) {
+        await loadTesseractScript();
+        if (slateWorker && slateWorkerLang === lang) return slateWorker;
+        if (slateWorker) {
+          try { await slateWorker.terminate(); } catch (_) {}
+          slateWorker = null;
+        }
+        setSlateStatus('Loading OCR pack (first time)…');
+        slateWorker = await window.Tesseract.createWorker(lang);
+        await slateWorker.setParameters({ tessedit_pageseg_mode: '8' });
+        slateWorkerLang = lang;
+        return slateWorker;
+      }
+
+      async function recognizeAndInsertSlate() {
+        if (!slateHasInk || slateBusy) return;
+        cancelSlateTimers();
+        const cropped = cropSlateInk();
+        if (!cropped) return;
+        slateBusy = true;
+        const lang = document.getElementById('slateLangSelect').value;
+        try {
+          const worker = await getSlateWorker(lang);
+          setSlateStatus('Reading handwriting…');
+          const { data } = await worker.recognize(cropped);
+          const cleaned = (data.text || '').replace(/\s+/g, ' ').trim();
+          if (cleaned) {
+            insertTextIntoNote(cleaned);
+            slateAwaitingSpace = true;
+            clearSlateVisual();
+            setSlateStatus(`Inserted: "${cleaned}"`);
+            scheduleSlateAutoSpace();
+          } else {
+            setSlateStatus('Could not read — write bigger');
+            clearSlateVisual();
+          }
+        } catch (err) {
+          setSlateStatus('Needs internet once for OCR');
+          toast('Slate OCR needs internet once to download language pack');
+        } finally {
+          slateBusy = false;
+        }
+      }
+
+      function slateStart(e) {
+        e.preventDefault();
+        cancelSlateTimers();
+        slateAwaitingSpace = false;
+        slateDrawing = true;
+        slateHasInk = true;
+        document.getElementById('slateGuide').style.opacity = '0';
+        const p = getSlatePos(e);
+        sCtx.strokeStyle = '#0f172a';
+        sCtx.lineWidth = 8;
+        sCtx.lineCap = 'round';
+        sCtx.lineJoin = 'round';
+        sCtx.beginPath();
+        sCtx.moveTo(p.x, p.y);
+      }
+
+      function slateMove(e) {
+        if (!slateDrawing) return;
+        e.preventDefault();
+        const p = getSlatePos(e);
+        sCtx.lineTo(p.x, p.y);
+        sCtx.stroke();
+      }
+
+      function slateEnd() {
+        if (!slateDrawing) return;
+        slateDrawing = false;
+        scheduleSlateAutoConvert();
+      }
+
+      slateCanvas.addEventListener('mousedown', slateStart);
+      slateCanvas.addEventListener('mousemove', slateMove);
+      window.addEventListener('mouseup', slateEnd);
+      slateCanvas.addEventListener('touchstart', slateStart, { passive: false });
+      slateCanvas.addEventListener('touchmove', slateMove, { passive: false });
+      slateCanvas.addEventListener('touchend', slateEnd);
+
+      document.getElementById('toggleSlateBtn').addEventListener('click', () => {
+        if (!getActiveNote()) return;
+        const blk = document.getElementById('slateBlock');
+        const show = blk.style.display === 'none';
+        blk.style.display = show ? 'flex' : 'none';
+        if (show) {
+          initSlateCanvas();
+          blk.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          cancelSlateTimers();
+        }
+      });
+      document.getElementById('hideSlateBtn').addEventListener('click', () => {
+        cancelSlateTimers();
+        document.getElementById('slateBlock').style.display = 'none';
+      });
+      document.getElementById('slateConvertNowBtn').addEventListener('click', () => recognizeAndInsertSlate());
+      document.getElementById('slateClearBtn').addEventListener('click', () => {
+        cancelSlateTimers();
+        slateAwaitingSpace = false;
+        clearSlateVisual();
+        setSlateStatus('Cleared • Write next');
+      });
+      document.getElementById('slateSpaceBtn').addEventListener('click', () => {
+        cancelSlateTimers();
+        slateAwaitingSpace = false;
+        insertTextIntoNote(' ');
+        setSlateStatus('Space added');
+      });
+      document.getElementById('slateEnterBtn').addEventListener('click', () => {
+        cancelSlateTimers();
+        slateAwaitingSpace = false;
+        insertTextIntoNote('\n');
+        setSlateStatus('New line added');
+      });
+      document.getElementById('slateBackspaceBtn').addEventListener('click', () => {
+        const n = getActiveNote();
+        if (!n) return;
+        cancelSlateTimers();
+        const body = document.getElementById('noteBody');
+        if (slateLastInserted && body.innerHTML.endsWith(escapeHtml(slateLastInserted))) {
+          body.innerHTML = body.innerHTML.slice(0, -escapeHtml(slateLastInserted).length);
+        } else if (body.innerHTML.endsWith('<br/>') || body.innerHTML.endsWith('<br>')) {
+          body.innerHTML = body.innerHTML.replace(/<br\s*\/?>\s*$/, '');
+        } else {
+          body.innerHTML = body.innerHTML.slice(0, -1);
+        }
+        slateLastInserted = '';
+        n.content = body.innerHTML;
+        n.updatedAt = Date.now();
+        renderWordStats(n);
+        scheduleSave();
+        renderNotesList();
+        setSlateStatus('Last undone');
+      });
+
       // Freehand Sketch Canvas
       const canvas = document.getElementById('sketchCanvas');
       const ctx = canvas.getContext('2d');
@@ -2506,6 +3102,221 @@
         }
       }
 
+      // === 1. Voice-to-Text Dictation (Free Web Speech API) ===
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let isDictating = false;
+
+      function stopDictation() {
+        isDictating = false;
+        if (recognition) {
+          try { recognition.onend = null; recognition.stop(); } catch (_) {}
+          recognition = null;
+        }
+        document.getElementById('dictateBar').classList.remove('active');
+        document.getElementById('dictateBtn').textContent = '🎙 Dictate';
+      }
+
+      function startDictation() {
+        if (!getActiveNote()) return;
+        if (!SpeechRec) {
+          toast('Voice-to-Text Chrome/Edge browser me supported hai');
+          return;
+        }
+        stopDictation();
+        isDictating = true;
+        const lang = document.getElementById('dictateLangSelect').value || 'hi-IN';
+        recognition = new SpeechRec();
+        recognition.lang = lang;
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        document.getElementById('dictateBar').classList.add('active');
+        document.getElementById('dictateBtn').textContent = '⏹ Stop Mic';
+        document.getElementById('dictateInterim').textContent = 'Listening… bolna shuru karein';
+
+        recognition.onresult = (event) => {
+          let interim = '';
+          let finalChunk = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+            if (event.results[i].isFinal) finalChunk += transcript;
+            else interim += transcript;
+          }
+          document.getElementById('dictateInterim').textContent = interim || 'Listening…';
+          if (finalChunk.trim()) {
+            insertTextIntoNote((document.getElementById('noteBody').innerText.trim() ? ' ' : '') + finalChunk.trim());
+          }
+        };
+
+        recognition.onerror = (e) => {
+          if (e.error === 'not-allowed') {
+            toast('Microphone permission allow karein');
+            stopDictation();
+          }
+        };
+
+        recognition.onend = () => {
+          if (isDictating) {
+            try { recognition.start(); } catch (_) { stopDictation(); }
+          }
+        };
+
+        try {
+          recognition.start();
+        } catch (_) {
+          toast('Could not start dictation');
+          stopDictation();
+        }
+      }
+
+      document.getElementById('dictateBtn').addEventListener('click', () => {
+        if (isDictating) stopDictation();
+        else startDictation();
+      });
+      document.getElementById('stopDictateBtn').addEventListener('click', stopDictation);
+      document.getElementById('dictateLangSelect').addEventListener('change', () => {
+        if (isDictating) startDictation();
+      });
+
+      // === 2. Pomodoro Focus Timer ===
+      let pomoMinutes = 25;
+      let pomoSecondsLeft = 25 * 60;
+      let pomoModeLabel = 'Focus';
+      let pomoInterval = null;
+      let pomoRunning = false;
+
+      function playChime() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ac = new AC();
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ac.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(587, ac.currentTime + 0.35);
+          gain.gain.setValueAtTime(0.18, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.5);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + 0.5);
+        } catch (_) {}
+      }
+
+      function renderPomo() {
+        const m = String(Math.floor(pomoSecondsLeft / 60)).padStart(2, '0');
+        const sec = String(pomoSecondsLeft % 60).padStart(2, '0');
+        document.getElementById('pomoDisplay').textContent = `${m}:${sec}`;
+        document.getElementById('pomoStartBtn').textContent = pomoRunning ? 'Pause' : 'Start';
+        document.getElementById('pomoStateLabel').textContent = pomoRunning ? pomoModeLabel : 'Ready';
+      }
+
+      function stopPomoInterval() {
+        if (pomoInterval) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+        }
+        pomoRunning = false;
+      }
+
+      document.getElementById('pomoStartBtn').addEventListener('click', () => {
+        if (pomoRunning) {
+          stopPomoInterval();
+          renderPomo();
+          return;
+        }
+        if (pomoSecondsLeft <= 0) pomoSecondsLeft = pomoMinutes * 60;
+        pomoRunning = true;
+        renderPomo();
+        clearInterval(pomoInterval);
+        pomoInterval = setInterval(() => {
+          pomoSecondsLeft--;
+          if (pomoSecondsLeft <= 0) {
+            pomoSecondsLeft = 0;
+            stopPomoInterval();
+            renderPomo();
+            playChime();
+            toast(`⏱ ${pomoModeLabel} session complete!`);
+          } else {
+            renderPomo();
+          }
+        }, 1000);
+      });
+
+      document.getElementById('pomoResetBtn').addEventListener('click', () => {
+        stopPomoInterval();
+        pomoSecondsLeft = pomoMinutes * 60;
+        renderPomo();
+      });
+
+      document.querySelectorAll('.pomo-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopPomoInterval();
+          pomoMinutes = parseInt(btn.dataset.pomo, 10) || 25;
+          pomoModeLabel = btn.dataset.label || 'Focus';
+          pomoSecondsLeft = pomoMinutes * 60;
+          document.querySelectorAll('.pomo-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderPomo();
+        });
+      });
+
+      // === 3. Quick Scratchpad / Floating Note ===
+      const scratchPanel = document.getElementById('scratchPanel');
+      const scratchTextarea = document.getElementById('scratchTextarea');
+
+      document.getElementById('fabScratchBtn').addEventListener('click', () => {
+        const isOpen = scratchPanel.classList.toggle('open');
+        if (isOpen) {
+          scratchTextarea.value = state.scratchpad || '';
+          setTimeout(() => scratchTextarea.focus(), 40);
+        }
+      });
+      document.getElementById('closeScratchBtn').addEventListener('click', () => {
+        scratchPanel.classList.remove('open');
+      });
+      scratchTextarea.addEventListener('input', (e) => {
+        state.scratchpad = e.target.value;
+        scheduleSave();
+      });
+      document.getElementById('clearScratchBtn').addEventListener('click', () => {
+        state.scratchpad = '';
+        scratchTextarea.value = '';
+        scheduleSave();
+        toast('Scratchpad cleared');
+      });
+      document.getElementById('scratchToNoteBtn').addEventListener('click', () => {
+        const txt = (state.scratchpad || '').trim();
+        if (!txt) { toast('Scratchpad is empty'); return; }
+        const lines = txt.split('\n');
+        const title = lines[0].slice(0, 60);
+        const bodyHtml = lines.map(l => `<p>${escapeHtml(l)}</p>`).join('');
+        const note = {
+          id: uid(),
+          title,
+          folder: state.folders[0] || 'Personal',
+          tags: ['quick'],
+          pinned: false,
+          template: 'blank',
+          content: bodyHtml,
+          sketch: null,
+          voices: [],
+          images: [],
+          pdfs: [],
+          updatedAt: Date.now()
+        };
+        state.notes.unshift(note);
+        state.scratchpad = '';
+        scratchTextarea.value = '';
+        activeView = 'all';
+        activeNoteId = note.id;
+        scratchPanel.classList.remove('open');
+        scheduleSave();
+        renderAll();
+        toast('Saved to Notes!');
+      });
+
       // Keyboard shortcut: Ctrl/Cmd+K focuses search
       window.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -2518,7 +3329,10 @@
 
       // Init
       loadState().then(() => {
+        if (typeof state.scratchpad !== 'string') state.scratchpad = '';
+        scratchTextarea.value = state.scratchpad;
         activeNoteId = state.notes[0]?.id || null;
+        renderPomo();
         renderAll();
       });
 
