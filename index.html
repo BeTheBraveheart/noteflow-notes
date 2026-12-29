@@ -691,6 +691,258 @@
     }
     .audio-row audio { height: 32px; flex: 1; min-width: 180px; }
 
+    .fmt-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .fmt-select {
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      flex-shrink: 0;
+    }
+    .tool-popover {
+      position: fixed;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      padding: 12px;
+      z-index: 70;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      width: 248px;
+      max-width: calc(100vw - 24px);
+    }
+    .tool-popover.open { display: flex; }
+    .pop-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pop-swatches {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .pop-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .pop-swatch:hover { transform: scale(1.1); }
+    .pop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .table-ctx-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+    .table-ctx-bar.active { display: flex; }
+    .note-body h1 { font-size: 24px; margin: 12px 0 6px; font-weight: 800; line-height: 1.3; }
+    .note-body h3 { font-size: 16px; margin: 8px 0 4px; font-weight: 700; }
+    .note-body hr { border: none; border-top: 1.5px solid var(--border); margin: 14px 0; }
+    .note-body .sticky-callout {
+      background: var(--warning-soft);
+      border-left: 3px solid var(--warning);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    .note-body .nw-tape {
+      background: var(--accent);
+      color: transparent;
+      border-radius: 4px;
+      padding: 0 5px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .note-body .nw-tape.revealed {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      user-select: text;
+    }
+
+    /* Zen Focus Mode */
+    .app.zen-mode { grid-template-columns: 1fr !important; }
+    .app.zen-mode .sidebar, .app.zen-mode .list-pane { display: none !important; }
+    .app.zen-mode .editor-container { max-width: 780px; }
+
+    /* Read-Only Safe Scroll Mode */
+    .note-body.readonly-mode {
+      background: var(--bg);
+      border-style: dashed;
+      cursor: default;
+    }
+
+    /* Find & Replace Bar */
+    .find-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .find-bar.active { display: flex; }
+    .find-input {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      outline: none;
+      font-size: 12px;
+      min-width: 120px;
+      flex: 1;
+    }
+    .find-input:focus { border-color: var(--accent); }
+
+    /* Collapsible Toggle Block */
+    .note-body details.nw-toggle {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      padding: 8px 12px;
+      margin: 8px 0;
+    }
+    .note-body details.nw-toggle summary {
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    .note-body .nw-toggle-body {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Inline Status Badges */
+    .note-body .nw-badge {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .nw-badge.b-done { background: var(--success-soft); color: var(--success); }
+    .nw-badge.b-prog { background: var(--accent-soft); color: var(--accent-text); }
+    .nw-badge.b-pend { background: var(--warning-soft); color: var(--warning); }
+    .nw-badge.b-urg { background: var(--danger-soft); color: var(--danger); }
+    .nw-badge.b-idea { background: #f3e8ff; color: #7e22ce; }
+    [data-theme="dark"] .nw-badge.b-idea { background: rgba(192, 132, 252, 0.16); color: #d8b4fe; }
+
+    /* Links inside noteBody */
+    .note-body a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    /* Font families & line heights */
+    .note-body.font-serif { font-family: Georgia, 'Times New Roman', serif; }
+    .note-body.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .note-body.lh-compact { line-height: 1.4; }
+    .note-body.lh-relaxed { line-height: 2.1; }
+
+    /* Slash Command Floating Menu */
+    .slash-menu {
+      position: fixed;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      padding: 6px;
+      z-index: 75;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      width: 215px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .slash-menu.open { display: flex; }
+    .slash-item {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 7px;
+      color: var(--text);
+    }
+    .slash-item:hover { background: var(--accent-soft); color: var(--accent-text); }
+
+    /* Outline list */
+    .outline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .outline-item {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 5px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+      text-align: left;
+      color: var(--text);
+    }
+    .outline-item:hover { background: var(--surface-2); }
+    .outline-item.lvl-2 { padding-left: 16px; }
+    .outline-item.lvl-3 { padding-left: 24px; color: var(--text-muted); }
+
+    /* Symbol Grid */
+    .sym-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .sym-btn {
+      height: 30px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .sym-btn:hover { background: var(--accent-soft); color: var(--accent-text); }
+
     /* Slate (Sketch-to-Write) */
     .slate-wrap {
       position: relative;
@@ -1306,6 +1558,8 @@
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9z"/></svg>
             <span>Gemini AI</span>
           </button>
+          <button class="btn-outline" id="readLockBtn" title="Read-Only Safe Scroll Mode (Lock Editing)">🔓 Edit</button>
+          <button class="btn-outline" id="zenModeBtn" title="Zen Distraction-Free Focus Mode">⛶ Zen</button>
           <button class="btn-outline" id="pinNoteBtn" title="Pin / Unpin Note">Pin</button>
           <button class="btn-outline" id="exportMdBtn" title="Download Markdown">.md</button>
           <button class="btn-outline" id="printNoteBtn" title="Print / Save PDF">PDF</button>
@@ -1314,17 +1568,55 @@
       </div>
 
       <div class="format-bar" id="formatBar">
-        <button class="fmt-btn" data-cmd="bold" title="Bold"><b>B</b></button>
-        <button class="fmt-btn" data-cmd="italic" title="Italic"><i>I</i></button>
-        <button class="fmt-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+        <button class="fmt-btn" data-cmd="undo" title="Undo">↶</button>
+        <button class="fmt-btn" data-cmd="redo" title="Redo">↷</button>
         <div class="fmt-sep"></div>
-        <button class="fmt-btn" data-cmd="formatBlock" data-val="H2" title="Heading">H2</button>
-        <button class="fmt-btn" data-cmd="insertUnorderedList" title="Bullet List">• List</button>
-        <button class="fmt-btn" data-cmd="insertOrderedList" title="Numbered List">1. List</button>
-        <button class="fmt-btn" id="insertChecklistBtn" title="Add Checklist Item">☑ Task</button>
-        <button class="fmt-btn" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="Quote">“ ”</button>
-        <button class="fmt-btn" data-cmd="formatBlock" data-val="PRE" title="Code Block">&lt;/&gt;</button>
-        <button class="fmt-btn" id="insertTableBtn" title="Insert Table">Table</button>
+        <button class="fmt-btn" data-cmd="bold" id="btnBold" title="Bold (Toggle)"><b>B</b></button>
+        <button class="fmt-btn" data-cmd="italic" id="btnItalic" title="Italic (Toggle)"><i>I</i></button>
+        <button class="fmt-btn" data-cmd="underline" id="btnUnderline" title="Underline (Toggle)"><u>U</u></button>
+        <button class="fmt-btn" data-cmd="strikeThrough" id="btnStrike" title="Strikethrough (Toggle)"><s>S</s></button>
+        <div class="fmt-sep"></div>
+        <button class="fmt-btn" id="fontDownBtn" title="Decrease Font Size">A-</button>
+        <select class="fmt-select" id="fontSizeSelect" title="Font Size">
+          <option value="12px">12</option>
+          <option value="14px">14</option>
+          <option value="15px" selected>15</option>
+          <option value="18px">18</option>
+          <option value="22px">22</option>
+          <option value="28px">28</option>
+        </select>
+        <button class="fmt-btn" id="fontUpBtn" title="Increase Font Size">A+</button>
+        <button class="fmt-btn" id="textColorPopBtn" title="Text Color"><span style="border-bottom:2.5px solid #2563eb;padding:0 2px;">A</span></button>
+        <button class="fmt-btn" id="highlightPopBtn" title="Highlight Color & Opacity"><span style="background:rgba(250,204,21,0.55);padding:1px 4px;border-radius:4px;">🖍</span></button>
+        <button class="fmt-btn" id="clearFmtBtn" title="Clear Formatting">Tx</button>
+        <div class="fmt-sep"></div>
+        <button class="fmt-btn" data-toggle-block="H1" id="btnH1" title="Heading 1 (Toggle On/Off)">H1</button>
+        <button class="fmt-btn" data-toggle-block="H2" id="btnH2" title="Heading 2 (Toggle On/Off)">H2</button>
+        <button class="fmt-btn" data-toggle-block="H3" id="btnH3" title="Heading 3 (Toggle On/Off)">H3</button>
+        <button class="fmt-btn" data-cmd="insertUnorderedList" id="btnUL" title="Bullet List (Toggle)">• List</button>
+        <button class="fmt-btn" data-cmd="insertOrderedList" id="btnOL" title="Numbered List (Toggle)">1. List</button>
+        <button class="fmt-btn" id="insertChecklistBtn" title="Task Checkbox (Toggle On/Off)">☑ Task</button>
+        <button class="fmt-btn" data-toggle-block="BLOCKQUOTE" id="btnQuote" title="Quote (Toggle On/Off)">“ ”</button>
+        <button class="fmt-btn" data-toggle-block="PRE" id="btnCode" title="Code Block (Toggle On/Off)">&lt;/&gt;</button>
+        <div class="fmt-sep"></div>
+        <button class="fmt-btn" data-cmd="justifyLeft" title="Align Left">⫷</button>
+        <button class="fmt-btn" data-cmd="justifyCenter" title="Align Center">☰</button>
+        <button class="fmt-btn" data-cmd="justifyRight" title="Align Right">⫸</button>
+        <button class="fmt-btn" id="tablePopBtn" title="Table Options (Rows & Columns)">⊞ Table</button>
+        <button class="fmt-btn" id="stickyCalloutBtn" title="Notewise Sticky Callout Box">📌 Callout</button>
+        <button class="fmt-btn" id="tapeToolBtn" title="Notewise Tape Tool (Hide/Reveal Text for Study)">🩹 Tape</button>
+        <button class="fmt-btn" id="dividerBtn" title="Insert Divider Line">—</button>
+        <button class="fmt-btn" id="toggleBlockBtn" title="Insert Collapsible Toggle Block">▸ Toggle</button>
+        <button class="fmt-btn" id="badgePopBtn" title="Insert Status Badge">🏷 Badge</button>
+        <button class="fmt-btn" id="linkPopBtn" title="Insert Clickable Link">🔗 Link</button>
+        <button class="fmt-btn" id="dateTimeBtn" title="Insert Current Date & Time">🕒 Date</button>
+        <div class="fmt-sep"></div>
+        <button class="fmt-btn" data-cmd="superscript" id="btnSup" title="Superscript (x²)">x²</button>
+        <button class="fmt-btn" data-cmd="subscript" id="btnSub" title="Subscript (x₂)">x₂</button>
+        <button class="fmt-btn" id="symCasePopBtn" title="Symbols & Text Case (AA/aa/Aa)">Ω / Aa</button>
+        <button class="fmt-btn" id="typoPopBtn" title="Font Style & Line Spacing">Font</button>
+        <button class="fmt-btn" id="outlinePopBtn" title="Auto Table of Contents (Jump to Headings)">📑 Outline</button>
+        <button class="fmt-btn" id="findToggleBtn" title="Find & Replace inside Note (Ctrl+H)">🔍 Find</button>
         <div class="fmt-sep"></div>
         <button class="fmt-btn" id="toggleSlateBtn" title="Sketch-to-Write Slate (Word-by-Word OCR)">✍️ Slate</button>
         <button class="fmt-btn" id="toggleCanvasBtn" title="Toggle Freehand Sketch Canvas">✏ Sketch</button>
@@ -1373,6 +1665,24 @@
               </select>
               <button class="btn-danger" id="stopDictateBtn">Stop</button>
             </div>
+          </div>
+
+          <div class="find-bar" id="findReplaceBar">
+            <input type="text" class="find-input" id="findInput" placeholder="Find in note..." />
+            <input type="text" class="find-input" id="replaceInput" placeholder="Replace with..." />
+            <span id="findCountLabel" style="font-size:11px;color:var(--text-muted);white-space:nowrap;">0 matches</span>
+            <button class="btn-outline" id="replaceNextBtn">Replace 1</button>
+            <button class="btn-primary" id="replaceAllBtn">Replace All</button>
+            <button class="btn-ghost" id="closeFindBtn" style="padding:3px 6px;">✕</button>
+          </div>
+
+          <div class="table-ctx-bar" id="tableCtxBar">
+            <span style="font-weight:700;color:var(--accent-text);">⊞ Table Tools:</span>
+            <button class="btn-outline" id="ctxAddRowBtn">+ Row</button>
+            <button class="btn-outline" id="ctxDelRowBtn">- Row</button>
+            <button class="btn-outline" id="ctxAddColBtn">+ Col</button>
+            <button class="btn-outline" id="ctxDelColBtn">- Col</button>
+            <button class="btn-danger" id="ctxDelTableBtn">Delete Table</button>
           </div>
 
           <div class="note-body" id="noteBody" contenteditable="true" spellcheck="true"></div>
@@ -1585,6 +1895,152 @@
         <button class="btn-primary" id="dialogConfirmBtn">OK</button>
       </div>
     </div>
+  </div>
+
+  <!-- Text Color Popover -->
+  <div class="tool-popover" id="textColorPopover">
+    <div class="pop-title"><span>Text Color</span><button class="btn-ghost" data-close-pop="textColorPopover" style="padding:1px 5px;">✕</button></div>
+    <div class="pop-swatches" id="textColorSwatches">
+      <button class="pop-swatch" data-tc="#0f172a" style="background:#0f172a;" title="Default Dark"></button>
+      <button class="pop-swatch" data-tc="#dc2626" style="background:#dc2626;" title="Red"></button>
+      <button class="pop-swatch" data-tc="#ea580c" style="background:#ea580c;" title="Orange"></button>
+      <button class="pop-swatch" data-tc="#ca8a04" style="background:#ca8a04;" title="Gold"></button>
+      <button class="pop-swatch" data-tc="#16a34a" style="background:#16a34a;" title="Green"></button>
+      <button class="pop-swatch" data-tc="#2563eb" style="background:#2563eb;" title="Blue"></button>
+      <button class="pop-swatch" data-tc="#7c3aed" style="background:#7c3aed;" title="Purple"></button>
+      <button class="pop-swatch" data-tc="#db2777" style="background:#db2777;" title="Pink"></button>
+      <button class="pop-swatch" data-tc="#0d9488" style="background:#0d9488;" title="Teal"></button>
+      <button class="pop-swatch" data-tc="#64748b" style="background:#64748b;" title="Gray"></button>
+      <button class="pop-swatch" data-tc="#ffffff" style="background:#ffffff;" title="White"></button>
+    </div>
+    <div class="pop-row">
+      <label for="customTextColor">Custom:</label>
+      <input type="color" id="customTextColor" value="#2563eb" style="width:44px;height:26px;border:none;background:none;cursor:pointer;" />
+      <button class="btn-outline" id="applyCustomTextColor">Apply</button>
+    </div>
+    <button class="btn-ghost" id="resetTextColorBtn" style="width:100%;">Reset Color</button>
+  </div>
+
+  <!-- Highlight Color + Opacity Popover -->
+  <div class="tool-popover" id="highlightPopover">
+    <div class="pop-title"><span>Highlight & Opacity</span><button class="btn-ghost" data-close-pop="highlightPopover" style="padding:1px 5px;">✕</button></div>
+    <div class="pop-swatches" id="hlColorSwatches">
+      <button class="pop-swatch" data-hl="#facc15" style="background:#facc15;" title="Yellow"></button>
+      <button class="pop-swatch" data-hl="#4ade80" style="background:#4ade80;" title="Green"></button>
+      <button class="pop-swatch" data-hl="#60a5fa" style="background:#60a5fa;" title="Blue"></button>
+      <button class="pop-swatch" data-hl="#f472b6" style="background:#f472b6;" title="Pink"></button>
+      <button class="pop-swatch" data-hl="#c084fc" style="background:#c084fc;" title="Purple"></button>
+      <button class="pop-swatch" data-hl="#fb923c" style="background:#fb923c;" title="Orange"></button>
+      <button class="pop-swatch" data-hl="#2dd4bf" style="background:#2dd4bf;" title="Teal"></button>
+    </div>
+    <div class="pop-row">
+      <label for="hlOpacityRange">Opacity: <b id="hlOpacityVal">40%</b></label>
+      <input type="range" id="hlOpacityRange" min="15" max="100" value="40" style="width:110px;" />
+    </div>
+    <div class="pop-row">
+      <label for="customHlColor">Custom:</label>
+      <input type="color" id="customHlColor" value="#facc15" style="width:44px;height:26px;border:none;background:none;cursor:pointer;" />
+      <button class="btn-primary" id="applyHlBtn">Highlight</button>
+    </div>
+    <button class="btn-ghost" id="removeHlBtn" style="width:100%;">Remove Highlight</button>
+  </div>
+
+  <!-- Table Creator Popover -->
+  <div class="tool-popover" id="tablePopover">
+    <div class="pop-title"><span>Insert Custom Table</span><button class="btn-ghost" data-close-pop="tablePopover" style="padding:1px 5px;">✕</button></div>
+    <div class="pop-row">
+      <label for="tblRowsInput">Rows:</label>
+      <input type="number" id="tblRowsInput" min="1" max="20" value="3" class="meta-select" style="width:72px;" />
+    </div>
+    <div class="pop-row">
+      <label for="tblColsInput">Columns:</label>
+      <input type="number" id="tblColsInput" min="1" max="10" value="3" class="meta-select" style="width:72px;" />
+    </div>
+    <button class="btn-primary" id="createCustomTableBtn" style="width:100%;">Insert Table</button>
+    <p style="font-size:11px;color:var(--text-muted);line-height:1.4;">Tip: Kisi bhi table cell par click karte hi upar <b>+ Row / + Col</b> bar khul jayega.</p>
+  </div>
+
+  <!-- Badges Popover -->
+  <div class="tool-popover" id="badgePopover">
+    <div class="pop-title"><span>Insert Status Badge</span><button class="btn-ghost" data-close-pop="badgePopover" style="padding:1px 5px;">✕</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <button class="btn-outline" data-badge="Done|b-done">✓ Done</button>
+      <button class="btn-outline" data-badge="In Progress|b-prog">● In Progress</button>
+      <button class="btn-outline" data-badge="Pending|b-pend">⏳ Pending</button>
+      <button class="btn-outline" data-badge="Urgent|b-urg">🔥 Urgent</button>
+      <button class="btn-outline" data-badge="Idea|b-idea">💡 Idea</button>
+    </div>
+  </div>
+
+  <!-- Link Popover -->
+  <div class="tool-popover" id="linkPopover">
+    <div class="pop-title"><span>Insert Clickable Link</span><button class="btn-ghost" data-close-pop="linkPopover" style="padding:1px 5px;">✕</button></div>
+    <input type="text" id="linkTextInput" placeholder="Display text (optional)" class="find-input" />
+    <input type="text" id="linkUrlInput" placeholder="https://example.com" class="find-input" />
+    <button class="btn-primary" id="insertLinkConfirmBtn" style="width:100%;">Insert Link</button>
+  </div>
+
+  <!-- Symbols & Case Converter Popover -->
+  <div class="tool-popover" id="symCasePopover">
+    <div class="pop-title"><span>Text Case</span><button class="btn-ghost" data-close-pop="symCasePopover" style="padding:1px 5px;">✕</button></div>
+    <div style="display:flex;gap:6px;">
+      <button class="btn-outline" id="caseUpperBtn" style="flex:1;">UPPER</button>
+      <button class="btn-outline" id="caseLowerBtn" style="flex:1;">lower</button>
+      <button class="btn-outline" id="caseTitleBtn" style="flex:1;">Title</button>
+    </div>
+    <div class="pop-title" style="margin-top:4px;"><span>Quick Symbols</span></div>
+    <div class="sym-grid" id="symGrid">
+      <button class="sym-btn" data-sym="₹">₹</button>
+      <button class="sym-btn" data-sym="→">→</button>
+      <button class="sym-btn" data-sym="←">←</button>
+      <button class="sym-btn" data-sym="✓">✓</button>
+      <button class="sym-btn" data-sym="✗">✗</button>
+      <button class="sym-btn" data-sym="★">★</button>
+      <button class="sym-btn" data-sym="•">•</button>
+      <button class="sym-btn" data-sym="°">°</button>
+      <button class="sym-btn" data-sym="±">±</button>
+      <button class="sym-btn" data-sym="©">©</button>
+    </div>
+  </div>
+
+  <!-- Typography (Font & Line Spacing) Popover -->
+  <div class="tool-popover" id="typoPopover">
+    <div class="pop-title"><span>Font & Line Spacing</span><button class="btn-ghost" data-close-pop="typoPopover" style="padding:1px 5px;">✕</button></div>
+    <div class="pop-row">
+      <span>Font:</span>
+      <div style="display:flex;gap:4px;">
+        <button class="btn-outline" data-font="sans">Sans</button>
+        <button class="btn-outline" data-font="serif">Serif</button>
+        <button class="btn-outline" data-font="mono">Mono</button>
+      </div>
+    </div>
+    <div class="pop-row">
+      <span>Spacing:</span>
+      <div style="display:flex;gap:4px;">
+        <button class="btn-outline" data-lh="compact">Tight</button>
+        <button class="btn-outline" data-lh="normal">Normal</button>
+        <button class="btn-outline" data-lh="relaxed">Wide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto Table of Contents (Outline) Popover -->
+  <div class="tool-popover" id="outlinePopover">
+    <div class="pop-title"><span>Note Outline (Headings)</span><button class="btn-ghost" data-close-pop="outlinePopover" style="padding:1px 5px;">✕</button></div>
+    <div class="outline-list" id="outlineList"></div>
+  </div>
+
+  <!-- Slash Command Menu -->
+  <div class="slash-menu" id="slashMenu">
+    <button class="slash-item" data-slash="h1">H1 — Large Heading</button>
+    <button class="slash-item" data-slash="h2">H2 — Section Heading</button>
+    <button class="slash-item" data-slash="task">☑ — Task Checkbox</button>
+    <button class="slash-item" data-slash="toggle">▸ — Collapsible Toggle</button>
+    <button class="slash-item" data-slash="callout">📌 — Sticky Callout</button>
+    <button class="slash-item" data-slash="table">⊞ — 3×3 Table</button>
+    <button class="slash-item" data-slash="date">🕒 — Date & Time</button>
+    <button class="slash-item" data-slash="badge">🏷 — Status Badge</button>
+    <button class="slash-item" data-slash="divider">— — Divider Line</button>
   </div>
 
   <!-- Floating Quick Scratchpad -->
@@ -2007,7 +2463,13 @@
 
         const body = document.getElementById('noteBody');
         body.innerHTML = note.content || '';
-        body.className = 'note-body' + (note.template === 'lined' ? ' tpl-lined' : note.template === 'grid' ? ' tpl-grid' : '');
+        let savedFont = '', savedLh = '';
+        try { savedFont = localStorage.getItem('noteflow_font') || ''; savedLh = localStorage.getItem('noteflow_lh') || ''; } catch (_) {}
+        body.className = 'note-body' +
+          (note.template === 'lined' ? ' tpl-lined' : note.template === 'grid' ? ' tpl-grid' : '') +
+          (savedFont === 'serif' ? ' font-serif' : savedFont === 'mono' ? ' font-mono' : '') +
+          (savedLh === 'compact' ? ' lh-compact' : savedLh === 'relaxed' ? ' lh-relaxed' : '') +
+          (isReadOnly ? ' readonly-mode' : '');
         renderTagPills(note);
         renderWordStats(note);
         renderVoices(note);
@@ -2187,30 +2649,752 @@
         }
       });
 
-      // Rich Text Commands
+      // === Upgraded Rich Text Commands (True Toggles, Font Size, Color, Highlight+Opacity, Dynamic Tables, Callout, Tape) ===
+      let savedRange = null;
+      let activeHlHex = '#facc15';
+      let currentTableCell = null;
+
+      function saveSelection() {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0) {
+          const body = document.getElementById('noteBody');
+          if (body.contains(sel.anchorNode)) {
+            savedRange = sel.getRangeAt(0).cloneRange();
+          }
+        }
+      }
+
+      function restoreSelection() {
+        const body = document.getElementById('noteBody');
+        body.focus();
+        if (savedRange) {
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(savedRange);
+        }
+      }
+
+      function syncNoteContent() {
+        const n = getActiveNote();
+        const body = document.getElementById('noteBody');
+        if (n) {
+          n.content = body.innerHTML;
+          n.updatedAt = Date.now();
+          renderWordStats(n);
+          scheduleSave();
+          renderNotesList();
+        }
+      }
+
+      function getClosestInEditor(selector) {
+        const sel = window.getSelection();
+        const body = document.getElementById('noteBody');
+        if (!sel || !sel.anchorNode) return null;
+        let node = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+        while (node && node !== body) {
+          if (node.matches && node.matches(selector)) return node;
+          node = node.parentElement;
+        }
+        return null;
+      }
+
+      function unwrapElementToParagraph(el) {
+        const p = document.createElement('p');
+        p.innerHTML = el.innerHTML || '<br>';
+        el.replaceWith(p);
+        const range = document.createRange();
+        range.selectNodeContents(p);
+        range.collapse(false);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+
+      function toggleBlockTag(tagName) {
+        const body = document.getElementById('noteBody');
+        body.focus();
+        const existing = getClosestInEditor(tagName.toLowerCase());
+        if (existing) {
+          unwrapElementToParagraph(existing);
+        } else {
+          // If inside another special block (e.g., H1/H2/H3/BLOCKQUOTE/PRE), unwrap first for clean switch
+          const other = getClosestInEditor('h1, h2, h3, blockquote, pre');
+          if (other) unwrapElementToParagraph(other);
+          document.execCommand('formatBlock', false, tagName);
+        }
+        syncNoteContent();
+        updateToolbarStates();
+      }
+
+      function updateToolbarStates() {
+        const body = document.getElementById('noteBody');
+        const sel = window.getSelection();
+        if (!sel || !sel.anchorNode || !body.contains(sel.anchorNode)) {
+          document.getElementById('tableCtxBar').classList.remove('active');
+          currentTableCell = null;
+          return;
+        }
+        saveSelection();
+        const cmdMap = [
+          ['btnBold', 'bold'],
+          ['btnItalic', 'italic'],
+          ['btnUnderline', 'underline'],
+          ['btnStrike', 'strikeThrough'],
+          ['btnUL', 'insertUnorderedList'],
+          ['btnOL', 'insertOrderedList'],
+          ['btnSup', 'superscript'],
+          ['btnSub', 'subscript']
+        ];
+        cmdMap.forEach(([id, cmd]) => {
+          const el = document.getElementById(id);
+          if (el) {
+            let active = false;
+            try { active = document.queryCommandState(cmd); } catch (_) {}
+            el.classList.toggle('active', !!active);
+          }
+        });
+        document.getElementById('btnH1').classList.toggle('active', !!getClosestInEditor('h1'));
+        document.getElementById('btnH2').classList.toggle('active', !!getClosestInEditor('h2'));
+        document.getElementById('btnH3').classList.toggle('active', !!getClosestInEditor('h3'));
+        document.getElementById('btnQuote').classList.toggle('active', !!getClosestInEditor('blockquote'));
+        document.getElementById('btnCode').classList.toggle('active', !!getClosestInEditor('pre'));
+        document.getElementById('insertChecklistBtn').classList.toggle('active', !!getClosestInEditor('.chk-row'));
+
+        // Contextual table toolbar
+        const cell = getClosestInEditor('td, th');
+        currentTableCell = cell;
+        document.getElementById('tableCtxBar').classList.toggle('active', !!cell);
+      }
+
+      document.addEventListener('selectionchange', () => {
+        if (document.activeElement === document.getElementById('noteBody')) updateToolbarStates();
+      });
+      document.getElementById('noteBody').addEventListener('mouseup', updateToolbarStates);
+      document.getElementById('noteBody').addEventListener('keyup', updateToolbarStates);
+
+      // Standard execCommand buttons
       document.querySelectorAll('.fmt-btn[data-cmd]').forEach(btn => {
+        btn.addEventListener('mousedown', (e) => e.preventDefault());
         btn.addEventListener('click', () => {
           document.getElementById('noteBody').focus();
           document.execCommand(btn.dataset.cmd, false, btn.dataset.val || null);
-          const n = getActiveNote();
-          if (n) { n.content = document.getElementById('noteBody').innerHTML; n.updatedAt = Date.now(); scheduleSave(); }
+          syncNoteContent();
+          updateToolbarStates();
         });
       });
 
+      // Toggle block buttons (H1, H2, H3, Quote, Code)
+      document.querySelectorAll('.fmt-btn[data-toggle-block]').forEach(btn => {
+        btn.addEventListener('mousedown', (e) => e.preventDefault());
+        btn.addEventListener('click', () => toggleBlockTag(btn.dataset.toggleBlock));
+      });
+
+      // Toggle Checklist Task (On/Off)
+      document.getElementById('insertChecklistBtn').addEventListener('mousedown', (e) => e.preventDefault());
       document.getElementById('insertChecklistBtn').addEventListener('click', () => {
         const body = document.getElementById('noteBody');
         body.focus();
-        document.execCommand('insertHTML', false, '<div class="chk-row"><input type="checkbox" /><span>Task item</span></div>');
-        const n = getActiveNote();
-        if (n) { n.content = body.innerHTML; n.updatedAt = Date.now(); scheduleSave(); }
+        const existingTask = getClosestInEditor('.chk-row');
+        if (existingTask) {
+          const span = existingTask.querySelector('span');
+          const p = document.createElement('p');
+          p.innerHTML = (span ? span.innerHTML : existingTask.textContent) || '<br>';
+          existingTask.replaceWith(p);
+        } else {
+          const sel = window.getSelection();
+          const selectedTxt = sel ? sel.toString().trim() : '';
+          document.execCommand('insertHTML', false, `<div class="chk-row"><input type="checkbox" /><span>${escapeHtml(selectedTxt || 'Task item')}</span></div>`);
+        }
+        syncNoteContent();
+        updateToolbarStates();
       });
 
-      document.getElementById('insertTableBtn').addEventListener('click', () => {
+      // Font Size (A- / Select / A+)
+      const fontSizes = ['12px', '14px', '15px', '18px', '22px', '28px'];
+      function applyFontSize(pxSize) {
+        restoreSelection();
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
+          const range = sel.getRangeAt(0);
+          const span = document.createElement('span');
+          span.style.fontSize = pxSize;
+          try {
+            range.surroundContents(span);
+          } catch (_) {
+            const frag = range.extractContents();
+            span.appendChild(frag);
+            range.insertNode(span);
+          }
+          syncNoteContent();
+        } else {
+          document.getElementById('noteBody').style.fontSize = pxSize;
+          toast(`Editor font size: ${pxSize}`);
+        }
+        document.getElementById('fontSizeSelect').value = pxSize;
+      }
+      document.getElementById('fontSizeSelect').addEventListener('change', (e) => applyFontSize(e.target.value));
+      document.getElementById('fontUpBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('fontUpBtn').addEventListener('click', () => {
+        const cur = document.getElementById('fontSizeSelect').value;
+        const idx = Math.min(fontSizes.length - 1, fontSizes.indexOf(cur) + 1);
+        applyFontSize(fontSizes[idx]);
+      });
+      document.getElementById('fontDownBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('fontDownBtn').addEventListener('click', () => {
+        const cur = document.getElementById('fontSizeSelect').value;
+        const idx = Math.max(0, fontSizes.indexOf(cur) - 1);
+        applyFontSize(fontSizes[idx]);
+      });
+
+      // Popover helper
+      function closeAllPopovers() {
+        document.querySelectorAll('.tool-popover').forEach(p => p.classList.remove('open'));
+      }
+      function openPopoverAt(popId, anchorBtn) {
+        const pop = document.getElementById(popId);
+        const wasOpen = pop.classList.contains('open');
+        closeAllPopovers();
+        if (wasOpen) return;
+        saveSelection();
+        const r = anchorBtn.getBoundingClientRect();
+        pop.classList.add('open');
+        const left = Math.min(window.innerWidth - 260, Math.max(12, r.left));
+        const top = Math.min(window.innerHeight - 240, r.bottom + 6);
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+      }
+      document.querySelectorAll('[data-close-pop]').forEach(btn => {
+        btn.addEventListener('click', () => closeAllPopovers());
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.tool-popover') && !e.target.closest('#textColorPopBtn') && !e.target.closest('#highlightPopBtn') && !e.target.closest('#tablePopBtn') && !e.target.closest('#badgePopBtn') && !e.target.closest('#linkPopBtn') && !e.target.closest('#symCasePopBtn') && !e.target.closest('#typoPopBtn') && !e.target.closest('#outlinePopBtn')) {
+          closeAllPopovers();
+        }
+      });
+
+      // Text Color
+      function applyTextColor(hex) {
+        restoreSelection();
+        try { document.execCommand('styleWithCSS', false, true); } catch (_) {}
+        document.execCommand('foreColor', false, hex);
+        syncNoteContent();
+        closeAllPopovers();
+      }
+      document.getElementById('textColorPopBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('textColorPopBtn').addEventListener('click', (e) => openPopoverAt('textColorPopover', e.currentTarget));
+      document.querySelectorAll('#textColorSwatches [data-tc]').forEach(sw => {
+        sw.addEventListener('click', () => applyTextColor(sw.dataset.tc));
+      });
+      document.getElementById('applyCustomTextColor').addEventListener('click', () => {
+        applyTextColor(document.getElementById('customTextColor').value);
+      });
+      document.getElementById('resetTextColorBtn').addEventListener('click', () => {
+        applyTextColor(getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#0f172a');
+      });
+
+      // Highlight Color + Opacity
+      function hexToRgba(hex, alpha) {
+        const clean = hex.replace('#', '');
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+      function applyHighlight(hex, opacityPct) {
+        restoreSelection();
+        const rgba = hexToRgba(hex, Math.max(0.1, Math.min(1, opacityPct / 100)));
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
+          const range = sel.getRangeAt(0);
+          const span = document.createElement('span');
+          span.style.backgroundColor = rgba;
+          span.style.borderRadius = '3px';
+          span.style.padding = '0 2px';
+          try {
+            range.surroundContents(span);
+          } catch (_) {
+            const frag = range.extractContents();
+            span.appendChild(frag);
+            range.insertNode(span);
+          }
+          syncNoteContent();
+        } else {
+          toast('Highlight ke liye pehle text select karein');
+        }
+        closeAllPopovers();
+      }
+      document.getElementById('highlightPopBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('highlightPopBtn').addEventListener('click', (e) => openPopoverAt('highlightPopover', e.currentTarget));
+      document.getElementById('hlOpacityRange').addEventListener('input', (e) => {
+        document.getElementById('hlOpacityVal').textContent = e.target.value + '%';
+      });
+      document.querySelectorAll('#hlColorSwatches [data-hl]').forEach(sw => {
+        sw.addEventListener('click', () => {
+          activeHlHex = sw.dataset.hl;
+          document.getElementById('customHlColor').value = activeHlHex;
+          const op = parseInt(document.getElementById('hlOpacityRange').value, 10) || 40;
+          applyHighlight(activeHlHex, op);
+        });
+      });
+      document.getElementById('applyHlBtn').addEventListener('click', () => {
+        activeHlHex = document.getElementById('customHlColor').value;
+        const op = parseInt(document.getElementById('hlOpacityRange').value, 10) || 40;
+        applyHighlight(activeHlHex, op);
+      });
+      document.getElementById('removeHlBtn').addEventListener('click', () => {
+        restoreSelection();
+        try { document.execCommand('styleWithCSS', false, true); } catch (_) {}
+        document.execCommand('hiliteColor', false, 'transparent');
+        syncNoteContent();
+        closeAllPopovers();
+      });
+
+      // Clear Formatting
+      document.getElementById('clearFmtBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('clearFmtBtn').addEventListener('click', () => {
+        document.getElementById('noteBody').focus();
+        document.execCommand('removeFormat', false, null);
+        const blk = getClosestInEditor('h1, h2, h3, blockquote, pre');
+        if (blk) unwrapElementToParagraph(blk);
+        syncNoteContent();
+        updateToolbarStates();
+        toast('Formatting cleared');
+      });
+
+      // Dynamic Table Creator & Contextual Row/Column Editor
+      document.getElementById('tablePopBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('tablePopBtn').addEventListener('click', (e) => openPopoverAt('tablePopover', e.currentTarget));
+      document.getElementById('createCustomTableBtn').addEventListener('click', () => {
+        const rows = Math.max(1, Math.min(20, parseInt(document.getElementById('tblRowsInput').value, 10) || 3));
+        const cols = Math.max(1, Math.min(10, parseInt(document.getElementById('tblColsInput').value, 10) || 3));
+        let html = '<table><thead><tr>';
+        for (let c = 1; c <= cols; c++) html += `<th>Col ${c}</th>`;
+        html += '</tr></thead><tbody>';
+        for (let r = 1; r < rows; r++) {
+          html += '<tr>';
+          for (let c = 1; c <= cols; c++) html += '<td>&nbsp;</td>';
+          html += '</tr>';
+        }
+        html += '</tbody></table><p><br></p>';
+        restoreSelection();
+        document.execCommand('insertHTML', false, html);
+        syncNoteContent();
+        closeAllPopovers();
+        toast(`Inserted ${rows}×${cols} table`);
+      });
+
+      document.getElementById('ctxAddRowBtn').addEventListener('click', () => {
+        if (!currentTableCell) return;
+        const tr = currentTableCell.closest('tr');
+        const table = currentTableCell.closest('table');
+        if (!tr || !table) return;
+        const colCount = tr.children.length;
+        const newTr = document.createElement('tr');
+        for (let i = 0; i < colCount; i++) {
+          const td = document.createElement('td');
+          td.innerHTML = '&nbsp;';
+          newTr.appendChild(td);
+        }
+        const tbody = table.querySelector('tbody') || table;
+        if (tr.parentElement.tagName === 'THEAD') tbody.prepend(newTr);
+        else tr.after(newTr);
+        syncNoteContent();
+      });
+      document.getElementById('ctxDelRowBtn').addEventListener('click', () => {
+        if (!currentTableCell) return;
+        const tr = currentTableCell.closest('tr');
+        const table = currentTableCell.closest('table');
+        if (!tr || !table) return;
+        if (table.querySelectorAll('tr').length <= 1) {
+          table.remove();
+          document.getElementById('tableCtxBar').classList.remove('active');
+        } else {
+          tr.remove();
+        }
+        syncNoteContent();
+      });
+      document.getElementById('ctxAddColBtn').addEventListener('click', () => {
+        if (!currentTableCell) return;
+        const table = currentTableCell.closest('table');
+        if (!table) return;
+        const colIdx = currentTableCell.cellIndex;
+        table.querySelectorAll('tr').forEach((row) => {
+          const isHead = row.parentElement.tagName === 'THEAD';
+          const cell = document.createElement(isHead ? 'th' : 'td');
+          cell.innerHTML = isHead ? 'New Col' : '&nbsp;';
+          const ref = row.children[colIdx];
+          if (ref) ref.after(cell);
+          else row.appendChild(cell);
+        });
+        syncNoteContent();
+      });
+      document.getElementById('ctxDelColBtn').addEventListener('click', () => {
+        if (!currentTableCell) return;
+        const table = currentTableCell.closest('table');
+        if (!table) return;
+        const colIdx = currentTableCell.cellIndex;
+        if (currentTableCell.closest('tr').children.length <= 1) {
+          table.remove();
+          document.getElementById('tableCtxBar').classList.remove('active');
+        } else {
+          table.querySelectorAll('tr').forEach(row => {
+            if (row.children[colIdx]) row.children[colIdx].remove();
+          });
+        }
+        syncNoteContent();
+      });
+      document.getElementById('ctxDelTableBtn').addEventListener('click', () => {
+        if (!currentTableCell) return;
+        const table = currentTableCell.closest('table');
+        if (table) table.remove();
+        currentTableCell = null;
+        document.getElementById('tableCtxBar').classList.remove('active');
+        syncNoteContent();
+      });
+
+      // Notewise Sticky Callout Box (Toggleable)
+      document.getElementById('stickyCalloutBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('stickyCalloutBtn').addEventListener('click', () => {
         const body = document.getElementById('noteBody');
         body.focus();
-        document.execCommand('insertHTML', false, '<table><thead><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr></thead><tbody><tr><td>Data</td><td>Data</td><td>Data</td></tr></tbody></table><p></p>');
-        const n = getActiveNote();
-        if (n) { n.content = body.innerHTML; n.updatedAt = Date.now(); scheduleSave(); }
+        const existing = getClosestInEditor('.sticky-callout');
+        if (existing) {
+          unwrapElementToParagraph(existing);
+        } else {
+          const sel = window.getSelection();
+          const txt = sel ? sel.toString().trim() : '';
+          document.execCommand('insertHTML', false, `<div class="sticky-callout">📌 ${escapeHtml(txt || 'Important note / callout...')}</div><p><br></p>`);
+        }
+        syncNoteContent();
+      });
+
+      // Notewise Tape Tool (Hide/Reveal Study Spoiler)
+      document.getElementById('tapeToolBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('tapeToolBtn').addEventListener('click', () => {
+        const body = document.getElementById('noteBody');
+        body.focus();
+        const existingTape = getClosestInEditor('.nw-tape');
+        if (existingTape) {
+          existingTape.replaceWith(document.createTextNode(existingTape.textContent));
+          syncNoteContent();
+          return;
+        }
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) {
+          toast('Tape lagane ke liye pehle koi word/line select karein');
+          return;
+        }
+        const range = sel.getRangeAt(0);
+        const span = document.createElement('span');
+        span.className = 'nw-tape';
+        span.title = 'Tap to reveal / hide';
+        try {
+          range.surroundContents(span);
+        } catch (_) {
+          const frag = range.extractContents();
+          span.appendChild(frag);
+          range.insertNode(span);
+        }
+        syncNoteContent();
+        toast('Tape applied! Tap text anytime to reveal/hide');
+      });
+
+      // Tap on Tape inside noteBody to reveal/hide
+      document.getElementById('noteBody').addEventListener('click', (e) => {
+        const tape = e.target.closest('.nw-tape');
+        if (tape) {
+          tape.classList.toggle('revealed');
+          syncNoteContent();
+        }
+      });
+
+      // Divider
+      document.getElementById('dividerBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('dividerBtn').addEventListener('click', () => {
+        document.getElementById('noteBody').focus();
+        document.execCommand('insertHTML', false, '<hr/><p><br></p>');
+        syncNoteContent();
+      });
+
+      // === 12 New Productive Editor Tools ===
+      // 1. Zen Mode
+      document.getElementById('zenModeBtn').addEventListener('click', () => {
+        const isZen = document.getElementById('appRoot').classList.toggle('zen-mode');
+        document.getElementById('zenModeBtn').textContent = isZen ? '✕ Exit Zen' : '⛶ Zen';
+      });
+
+      // 2. Read-Only / Safe Scroll Lock
+      let isReadOnly = false;
+      document.getElementById('readLockBtn').addEventListener('click', () => {
+        isReadOnly = !isReadOnly;
+        const body = document.getElementById('noteBody');
+        body.setAttribute('contenteditable', isReadOnly ? 'false' : 'true');
+        body.classList.toggle('readonly-mode', isReadOnly);
+        document.getElementById('formatBar').style.opacity = isReadOnly ? '0.45' : '1';
+        document.getElementById('formatBar').style.pointerEvents = isReadOnly ? 'none' : 'auto';
+        document.getElementById('readLockBtn').textContent = isReadOnly ? '🔒 Locked' : '🔓 Edit';
+        toast(isReadOnly ? 'Read-Only Mode ON (safe scrolling)' : 'Edit Mode ON');
+      });
+
+      // 3. Collapsible Toggle Block
+      document.getElementById('toggleBlockBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('toggleBlockBtn').addEventListener('click', () => {
+        const body = document.getElementById('noteBody');
+        body.focus();
+        document.execCommand('insertHTML', false, '<details class="nw-toggle" open><summary>Toggle heading...</summary><div class="nw-toggle-body">Write hidden details here...</div></details><p><br></p>');
+        syncNoteContent();
+      });
+
+      // 4. Inline Status Badges
+      document.getElementById('badgePopBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('badgePopBtn').addEventListener('click', (e) => openPopoverAt('badgePopover', e.currentTarget));
+      document.querySelectorAll('#badgePopover [data-badge]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [label, cls] = btn.dataset.badge.split('|');
+          restoreSelection();
+          document.execCommand('insertHTML', false, `<span class="nw-badge ${cls}" contenteditable="false">${escapeHtml(label)}</span>&nbsp;`);
+          syncNoteContent();
+          closeAllPopovers();
+        });
+      });
+
+      // 5. Clickable Link Tool
+      document.getElementById('linkPopBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('linkPopBtn').addEventListener('click', (e) => {
+        const sel = window.getSelection();
+        document.getElementById('linkTextInput').value = sel ? sel.toString().trim() : '';
+        document.getElementById('linkUrlInput').value = '';
+        openPopoverAt('linkPopover', e.currentTarget);
+        setTimeout(() => document.getElementById('linkUrlInput').focus(), 40);
+      });
+      document.getElementById('insertLinkConfirmBtn').addEventListener('click', () => {
+        let url = document.getElementById('linkUrlInput').value.trim();
+        if (!url) { toast('URL daalein'); return; }
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+        const txt = document.getElementById('linkTextInput').value.trim() || url;
+        restoreSelection();
+        document.execCommand('insertHTML', false, `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(txt)}</a>&nbsp;`);
+        syncNoteContent();
+        closeAllPopovers();
+      });
+
+      // Allow Ctrl+Click or Read-Only click on links inside noteBody
+      document.getElementById('noteBody').addEventListener('click', (e) => {
+        const a = e.target.closest('a');
+        if (a && (isReadOnly || e.ctrlKey || e.metaKey)) {
+          window.open(a.href, '_blank', 'noopener,noreferrer');
+        }
+      });
+
+      // 6. 1-Tap Date & Time Stamp
+      document.getElementById('dateTimeBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('dateTimeBtn').addEventListener('click', () => {
+        const now = new Date();
+        const stamp = now.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) +
+          ', ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+        document.getElementById('noteBody').focus();
+        document.execCommand('insertText', false, stamp + ' ');
+        syncNoteContent();
+      });
+
+      // 7. Symbols & Text Case Converter
+      document.getElementById('symCasePopBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('symCasePopBtn').addEventListener('click', (e) => openPopoverAt('symCasePopover', e.currentTarget));
+      function transformSelectedCase(mode) {
+        restoreSelection();
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed) { toast('Case badalne ke liye text select karein'); closeAllPopovers(); return; }
+        const txt = sel.toString();
+        const out = mode === 'upper'
+          ? txt.toUpperCase()
+          : mode === 'lower'
+            ? txt.toLowerCase()
+            : txt.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+        document.execCommand('insertText', false, out);
+        syncNoteContent();
+        closeAllPopovers();
+      }
+      document.getElementById('caseUpperBtn').addEventListener('click', () => transformSelectedCase('upper'));
+      document.getElementById('caseLowerBtn').addEventListener('click', () => transformSelectedCase('lower'));
+      document.getElementById('caseTitleBtn').addEventListener('click', () => transformSelectedCase('title'));
+      document.querySelectorAll('#symGrid [data-sym]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          restoreSelection();
+          document.execCommand('insertText', false, btn.dataset.sym);
+          syncNoteContent();
+          closeAllPopovers();
+        });
+      });
+
+      // 8. Typography (Font Style & Line Spacing)
+      document.getElementById('typoPopBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('typoPopBtn').addEventListener('click', (e) => openPopoverAt('typoPopover', e.currentTarget));
+      document.querySelectorAll('#typoPopover [data-font]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = document.getElementById('noteBody');
+          body.classList.remove('font-serif', 'font-mono');
+          if (btn.dataset.font === 'serif') body.classList.add('font-serif');
+          else if (btn.dataset.font === 'mono') body.classList.add('font-mono');
+          try { localStorage.setItem('noteflow_font', btn.dataset.font); } catch (_) {}
+          toast('Font: ' + btn.textContent);
+        });
+      });
+      document.querySelectorAll('#typoPopover [data-lh]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = document.getElementById('noteBody');
+          body.classList.remove('lh-compact', 'lh-relaxed');
+          if (btn.dataset.lh === 'compact') body.classList.add('lh-compact');
+          else if (btn.dataset.lh === 'relaxed') body.classList.add('lh-relaxed');
+          try { localStorage.setItem('noteflow_lh', btn.dataset.lh); } catch (_) {}
+          toast('Line spacing: ' + btn.textContent);
+        });
+      });
+
+      // 9. Auto Table of Contents (Outline Jump)
+      document.getElementById('outlinePopBtn').addEventListener('mousedown', (e) => e.preventDefault());
+      document.getElementById('outlinePopBtn').addEventListener('click', (e) => {
+        const list = document.getElementById('outlineList');
+        const headings = Array.from(document.getElementById('noteBody').querySelectorAll('h1, h2, h3'));
+        list.innerHTML = '';
+        if (!headings.length) {
+          list.innerHTML = '<span style="font-size:12px;color:var(--text-muted);padding:4px;">No H1/H2/H3 headings in this note yet.</span>';
+        } else {
+          headings.forEach((h, i) => {
+            const btn = document.createElement('button');
+            const lvl = h.tagName === 'H1' ? 1 : h.tagName === 'H2' ? 2 : 3;
+            btn.className = `outline-item lvl-${lvl}`;
+            btn.textContent = (h.textContent || 'Heading ' + (i + 1)).trim();
+            btn.addEventListener('click', () => {
+              h.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              closeAllPopovers();
+            });
+            list.appendChild(btn);
+          });
+        }
+        openPopoverAt('outlinePopover', e.currentTarget);
+      });
+
+      // 10. Find & Replace inside Note
+      function updateFindCount() {
+        const q = document.getElementById('findInput').value;
+        const label = document.getElementById('findCountLabel');
+        if (!q) { label.textContent = '0 matches'; return; }
+        const text = document.getElementById('noteBody').innerText || '';
+        const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const matches = text.match(new RegExp(esc, 'gi'));
+        label.textContent = `${matches ? matches.length : 0} matches`;
+      }
+      function replaceInTextNodes(root, searchStr, replaceStr, all) {
+        if (!searchStr) return 0;
+        const esc = searchStr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(esc, all ? 'gi' : 'i');
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        let node;
+        while ((node = walker.nextNode())) nodes.push(node);
+        let replaced = 0;
+        for (const tn of nodes) {
+          if (re.test(tn.nodeValue)) {
+            if (all) {
+              const cnt = (tn.nodeValue.match(new RegExp(esc, 'gi')) || []).length;
+              tn.nodeValue = tn.nodeValue.replace(new RegExp(esc, 'gi'), replaceStr);
+              replaced += cnt;
+            } else {
+              tn.nodeValue = tn.nodeValue.replace(new RegExp(esc, 'i'), replaceStr);
+              replaced = 1;
+              break;
+            }
+          }
+        }
+        return replaced;
+      }
+      document.getElementById('findToggleBtn').addEventListener('click', () => {
+        const bar = document.getElementById('findReplaceBar');
+        const show = bar.classList.toggle('active');
+        if (show) { document.getElementById('findInput').focus(); updateFindCount(); }
+      });
+      document.getElementById('closeFindBtn').addEventListener('click', () => {
+        document.getElementById('findReplaceBar').classList.remove('active');
+      });
+      document.getElementById('findInput').addEventListener('input', updateFindCount);
+      document.getElementById('replaceNextBtn').addEventListener('click', () => {
+        const q = document.getElementById('findInput').value;
+        const rep = document.getElementById('replaceInput').value;
+        const c = replaceInTextNodes(document.getElementById('noteBody'), q, rep, false);
+        if (c) { syncNoteContent(); updateFindCount(); toast('Replaced 1 match'); }
+        else toast('No match found');
+      });
+      document.getElementById('replaceAllBtn').addEventListener('click', () => {
+        const q = document.getElementById('findInput').value;
+        const rep = document.getElementById('replaceInput').value;
+        const c = replaceInTextNodes(document.getElementById('noteBody'), q, rep, true);
+        if (c) { syncNoteContent(); updateFindCount(); toast(`Replaced ${c} matches`); }
+        else toast('No match found');
+      });
+
+      // 11. Slash Command Menu (type "/" in editor)
+      const slashMenu = document.getElementById('slashMenu');
+      function hideSlashMenu() { slashMenu.classList.remove('open'); }
+      document.getElementById('noteBody').addEventListener('keyup', (e) => {
+        if (isReadOnly) return;
+        if (e.key === 'Escape') { hideSlashMenu(); return; }
+        const sel = window.getSelection();
+        if (!sel || !sel.rangeCount) return;
+        const range = sel.getRangeAt(0);
+        if (e.key === '/') {
+          const rect = range.getBoundingClientRect();
+          const left = Math.min(window.innerWidth - 230, Math.max(12, rect.left || 40));
+          const top = Math.min(window.innerHeight - 270, (rect.bottom || 180) + 6);
+          slashMenu.style.left = left + 'px';
+          slashMenu.style.top = top + 'px';
+          slashMenu.classList.add('open');
+          saveSelection();
+        } else if (e.key === ' ' || e.key === 'Enter' || e.key === 'Backspace') {
+          hideSlashMenu();
+        }
+      });
+      document.querySelectorAll('#slashMenu [data-slash]').forEach(btn => {
+        btn.addEventListener('mousedown', (e) => e.preventDefault());
+        btn.addEventListener('click', () => {
+          const cmd = btn.dataset.slash;
+          hideSlashMenu();
+          restoreSelection();
+          // Delete the triggering '/' character
+          document.execCommand('delete', false, null);
+          if (cmd === 'h1') toggleBlockTag('H1');
+          else if (cmd === 'h2') toggleBlockTag('H2');
+          else if (cmd === 'task') document.getElementById('insertChecklistBtn').click();
+          else if (cmd === 'toggle') document.getElementById('toggleBlockBtn').click();
+          else if (cmd === 'callout') document.getElementById('stickyCalloutBtn').click();
+          else if (cmd === 'table') document.getElementById('createCustomTableBtn').click();
+          else if (cmd === 'date') document.getElementById('dateTimeBtn').click();
+          else if (cmd === 'badge') {
+            document.execCommand('insertHTML', false, '<span class="nw-badge b-prog" contenteditable="false">In Progress</span>&nbsp;');
+            syncNoteContent();
+          }
+          else if (cmd === 'divider') document.getElementById('dividerBtn').click();
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#slashMenu')) hideSlashMenu();
+      });
+
+      // Keyboard shortcuts: Ctrl+H (Find & Replace), Esc (Exit Zen)
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'h') {
+          e.preventDefault();
+          const bar = document.getElementById('findReplaceBar');
+          bar.classList.add('active');
+          document.getElementById('findInput').focus();
+          updateFindCount();
+        } else if (e.key === 'Escape') {
+          if (document.getElementById('appRoot').classList.contains('zen-mode')) {
+            document.getElementById('appRoot').classList.remove('zen-mode');
+            document.getElementById('zenModeBtn').textContent = '⛶ Zen';
+          }
+          closeAllPopovers();
+          hideSlashMenu();
+        }
       });
 
       // Offline Smart Tools

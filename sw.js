@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noteflow-pwa-v3';
+const CACHE_NAME = 'noteflow-pwa-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
